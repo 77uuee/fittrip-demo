@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FIT TRIP 체험 프로토타입</title>
+<style>
+:root{--ink:#000;--sub:#7a7a7a;--mute:#b5b5b5;--line:#ececec;--soft:#f5f5f5;--bg:#fff;--accent:#0078ff;--accent-bg:#eef5ff;--sale:#f31110;--ok:#00a86b;--ok-bg:#e6f6ef;--bad-bg:#fdecec}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#e4e4e4;font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Helvetica Neue",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* 휴대폰에서는 꽉 차게, 아이패드·PC에서는 휴대폰 크기 화면을 가운데 */
+.phone{width:100%;max-width:430px;height:100%;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;position:relative;overflow:hidden}
+@media (min-width:600px){body{padding:24px 0}.phone{height:min(900px,calc(100% - 0px));border-radius:28px;box-shadow:0 10px 40px rgba(0,0,0,.18)}}
+.top{height:52px;display:flex;align-items:center;padding:0 12px;gap:8px;flex:none;padding-top:env(safe-area-inset-top,0px);box-sizing:content-box}
+.top .back{width:40px;height:40px;display:grid;place-items:center;font-size:22px}
+.top .t{flex:1;text-align:center;font-weight:700;font-size:17px}
+.top .logo{flex:1;font-weight:900;font-size:21px;letter-spacing:-.5px;padding-left:4px}
+.top .sp{width:40px}
+.steps{display:flex;gap:4px;padding:0 16px;flex:none}.steps i{flex:1;height:3px;background:var(--line)}.steps i.on{background:var(--ink)}
+.body{flex:1;overflow-y:auto;padding:0 16px 20px;-webkit-overflow-scrolling:touch}
+.cta{flex:none;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:#fff}
+.ctanote{font-size:13px;color:var(--sub);text-align:center;margin-bottom:8px}.ctanote b{color:var(--accent)}
+.btn{width:100%;height:52px;background:var(--ink);color:#fff;font-weight:700;font-size:16px;border-radius:4px;display:flex;align-items:center;justify-content:center}
+.btn:disabled{background:#cfcfcf}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid #d5d5d5}
+.row2{display:flex;gap:8px}.row2 .btn{flex:1}
+.h1{font-size:22px;font-weight:800;line-height:1.3;margin-top:18px;letter-spacing:-.3px}
+.p{font-size:14px;color:var(--sub);margin-top:6px;line-height:1.5}
+.label{font-size:14px;font-weight:700;margin:22px 0 10px}
+/* 홈 */
+.hero{margin:0 -16px;padding:30px 20px 26px;background:#111;color:#fff}
+.hero small{font-size:12px;font-weight:700;color:#7fb8ff}
+.hero h2{font-size:28px;line-height:1.2;font-weight:800;margin:8px 0 10px;letter-spacing:-.5px}
+.hero p{font-size:14px;color:#cfcfcf;line-height:1.5}
+.how{display:grid;gap:10px;margin-top:6px}
+.how div{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:14px;line-height:1.45}
+.how b{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px}
+/* 세그먼트 */
+.seg{display:flex;border-bottom:1px solid var(--line);margin:0 -16px;padding:0 16px;gap:22px}
+.seg button{padding:13px 0 11px;font-size:15px;font-weight:600;color:var(--mute);border-bottom:2px solid transparent}
+.seg button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
+/* 패스 */
+.opt{width:100%;text-align:left;border:1px solid var(--line);padding:16px;margin-bottom:10px;border-radius:6px;display:grid;gap:8px}
+.opt[aria-pressed="true"]{border:2px solid var(--ink);padding:15px}
+.opt .r1{display:flex;justify-content:space-between;align-items:baseline}
+.opt .tt{font-size:17px;font-weight:800}.opt .pr{font-size:18px;font-weight:800}
+.opt .ds{font-size:13px;color:var(--sub)}
+.opt .save{font-size:13px;color:var(--accent);font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border:1px solid var(--accent);color:var(--accent);margin-left:6px;vertical-align:2px}
+/* 상품 그리드 */
+.counter{position:sticky;top:0;background:#fff;z-index:2;margin:0 -16px;padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.counter span{color:var(--sub);font-weight:500}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 10px;margin-top:14px}
+.card{text-align:left;display:block;width:100%}
+.img{background:var(--soft);aspect-ratio:5/6;display:flex;align-items:center;justify-content:center;position:relative;border-radius:2px}
+.img svg{width:60%}
+.card[aria-pressed="true"] .img{outline:2px solid var(--ink);outline-offset:-2px}
+.chk{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;border:1.5px solid #bbb;background:#fff;display:grid;place-items:center;font-size:14px;font-weight:800}
+.card[aria-pressed="true"] .chk{background:var(--ink);border-color:var(--ink);color:#fff}
+.tag{position:absolute;left:6px;top:6px;font-size:10px;font-weight:700;background:var(--accent);color:#fff;padding:3px 6px}
+.brand{font-size:12px;font-weight:700;margin-top:8px}
+.name{font-size:12px;color:var(--sub);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}
+.buyp{font-size:13px;margin-top:5px}.buyp s{color:var(--mute);font-size:11px;margin-left:4px}
+.disabled{opacity:.35}
+/* 결제 */
+.field{border:1px solid var(--line);padding:14px;border-radius:4px;display:grid;gap:10px}
+.choice{display:flex;gap:8px;flex-wrap:wrap}
+.choice button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;font-size:14px}
+.choice button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.line{display:flex;justify-content:space-between;font-size:14px;padding:6px 0}.line span:first-child{color:#444}
+.sum{border-top:1px solid var(--ink);margin-top:6px;padding-top:10px;display:flex;justify-content:space-between;font-weight:800;font-size:18px}
+.note{background:var(--accent-bg);padding:12px 14px;font-size:13px;line-height:1.55;border-radius:4px;margin-top:12px}.note b{color:var(--accent)}
+.mini{font-size:12px;color:var(--sub);line-height:1.5;margin-top:8px}
+/* 완료 */
+.qr{width:180px;height:180px;margin:20px auto 8px;display:grid;grid-template-columns:repeat(21,1fr);border:10px solid #fff;outline:1px solid var(--line)}
+.qr i{background:#fff}.qr i.k{background:#000}
+.center{text-align:center}
+.bigsave{font-size:15px;margin-top:10px}.bigsave b{color:var(--accent)}
+.bag{display:grid;gap:8px;margin-top:10px}
+.bagi{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;font-size:13px}
+.bagi .img{aspect-ratio:auto;height:56px}
+.bagi .bb{font-size:12px;padding:8px 10px;border:1px solid var(--ink);border-radius:4px;font-weight:700;white-space:nowrap}
+.bagi .bb[aria-pressed="true"]{background:var(--ink);color:#fff}
+/* 운영자 보기 */
+.fab{position:absolute;right:12px;bottom:calc(132px + env(safe-area-inset-bottom,0px));z-index:5;background:var(--accent);color:#fff;font-size:13px;font-weight:700;padding:10px 14px;border-radius:22px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.sheet{position:absolute;inset:0;z-index:10;background:rgba(0,0,0,.4);display:flex;align-items:flex-end}
+.sheet[hidden]{display:none}
+.sheet .in{background:#fff;width:100%;max-height:86%;overflow-y:auto;border-radius:16px 16px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.sheet h3{font-size:18px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.sheet h3 button{font-size:14px;color:var(--sub);font-weight:500;min-height:40px;padding:0 6px}
+.res{border-radius:8px;padding:14px;margin-top:12px}
+.res.good{background:var(--ok-bg)} .res.bad{background:var(--bad-bg)}
+.res .k{font-size:13px;color:#444}.res .v{font-size:26px;font-weight:800}
+.res.good .v{color:var(--ok)} .res.bad .v{color:var(--sale)}
+.small{font-size:12px;color:var(--sub);margin-top:4px;line-height:1.5}
+.disc{font-size:11px;color:var(--mute);text-align:center;padding:10px 0 0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="coat" viewBox="0 0 100 100"><path d="M38 10L28 14 14 22 6 74 18 76 24 38 25 92H75L76 38 82 76 94 74 86 22 72 14 62 10Q50 18 38 10Z" fill="currentColor"/><path d="M50 15V92M14 40L24 42M86 40L76 42" stroke="rgba(0,0,0,.25)" stroke-width="1.6" fill="none"/></symbol>
+<symbol id="knit" viewBox="0 0 100 100"><path d="M40 12L28 16 15 26 8 78 19 80 25 42 26 90H74L75 42 81 80 92 78 85 26 72 16 60 12Q50 20 40 12Z" fill="currentColor"/><path d="M40 12Q50 20 60 12M26 86H74M38 30V84M50 24V84M62 30V84" stroke="rgba(0,0,0,.18)" stroke-width="1.6" fill="none"/></symbol>
+<symbol id="tee" viewBox="0 0 100 100"><path d="M38 14L22 20 8 36 20 46 28 40V88H72V40L80 46 92 36 78 20 62 14Q50 24 38 14Z" fill="currentColor"/></symbol>
+<symbol id="shirt" viewBox="0 0 100 100"><path d="M38 12L24 18 10 70 22 72 28 42V90H72V42L78 72 90 70 76 18 62 12 50 22Z" fill="currentColor"/><path d="M50 22V90M38 12L50 22 62 12" stroke="rgba(0,0,0,.25)" stroke-width="1.6" fill="none"/></symbol>
+<symbol id="pants" viewBox="0 0 100 100"><path d="M28 10H72L80 92H58L50 40 42 92H20Z" fill="currentColor"/><path d="M28 18H72" stroke="rgba(0,0,0,.2)" stroke-width="2"/></symbol>
+<symbol id="dress" viewBox="0 0 100 100"><path d="M40 8H60L62 30 82 92H18L38 30Z" fill="currentColor"/></symbol>
+<symbol id="puffer" viewBox="0 0 100 100"><path d="M36 10L24 16 10 30 6 70 18 72 24 40 24 80H76L76 40 82 72 94 70 90 30 76 16 64 10Q50 18 36 10Z" fill="currentColor"/><path d="M24 34H76M24 48H76M24 62H76" stroke="rgba(0,0,0,.2)" stroke-width="2" fill="none"/></symbol>
+</defs></svg>
+
+<div class="phone" id="app"></div>
+
+<script>
+// 무신사 스탠다드 실제 상품명·가격 (2026-12-02 검색 인기순, 무진장 세일 중) · cost = 팀 원가표 대여 1회 원가
+const ITEMS={
+ ss:[
+  {n:'헤비웨이트 릴렉스드 크루 넥 티셔츠 [화이트]',ic:'tee',col:"#d8d8d8",sale:25900,list:25900,cost:8000},
+  {n:'스트라이프 럭비 셔츠 [네이비/그린]',ic:'tee',col:'#2c3e63',sale:23890,list:39800,cost:8000},
+  {n:'스트라이프 릴렉스 핏 옥스포드 셔츠 [블루]',ic:'shirt',col:'#9cc2e8',sale:19490,list:39800,cost:8100},
+  {n:'오버사이즈 포플린 셔츠 [화이트]',ic:'shirt',col:'#fafafa',sale:15890,list:39700,cost:8100},
+  {n:'와이드 히든 밴딩 슬랙스 [라이트 카키]',ic:'pants',col:'#b9ad8c',sale:24890,list:49800,cost:9000},
+  {n:'라이트웨이트 와이드 데님 팬츠 [라이트 인디고]',ic:'pants',col:'#8fa8c8',sale:16390,list:49700,cost:9000},
+  {n:'[프리미엄] KIPAS 스트레이트 데님 팬츠',ic:'pants',col:'#3e5578',sale:39900,list:79800,cost:9000},
+  {n:'우먼즈 플레어 미니 드레스 [블랙]',ic:'dress',col:'#222',sale:53910,list:59900,cost:10900},
+  {n:'우먼즈 패널드 데님 맥시 드레스 [딥 인디고]',ic:'dress',col:'#2f4566',sale:31390,list:69800,cost:10900},
+  {n:'워셔블 수피마 코튼 브이 넥 니트 [다크 그레이]',ic:'knit',col:'#5a5d63',sale:29890,list:49800,cost:9400}
+ ],
+ fw:[
+  {n:'오버사이즈 칼라드 스웨트셔츠 [다크 그레이]',ic:'knit',col:'#55585d',sale:19900,list:49800,cost:8500},
+  {n:'USAF 스웨트 셔츠 [미디엄 그레이]',ic:'knit',col:'#9a9ca0',sale:33890,list:45800,cost:8500},
+  {n:'코튼 리브드 크루 넥 니트 [퍼플]',ic:'knit',col:'#8d79b5',sale:19900,list:49800,cost:9900},
+  {n:'[빅토리아 울] 미니멀 리브드 터틀 넥 니트 [토프]',ic:'knit',col:'#a89276',sale:52390,list:69900,cost:9900},
+  {n:'오버사이즈 샴브레이 유틸리티 워크 셔츠 [블루]',ic:'shirt',col:'#6f8fb8',sale:19900,list:49800,cost:8100},
+  {n:'울 세미 와이드 히든 밴딩 슬랙스 [블랙]',ic:'pants',col:'#222',sale:31090,list:77700,cost:9500},
+  {n:'14W 코듀로이 원 턱 와이드 밴딩 팬츠',ic:'pants',col:'#6b6b6b',sale:19900,list:55300,cost:9500},
+  {n:'원 턱 루즈 테이퍼드 데님 팬츠 [로우 블랙]',ic:'pants',col:'#333',sale:17390,list:49700,cost:9500}
+ ],
+ outer:[
+  {n:'14W 코듀로이 루즈 핏 블레이저 [브라운]',ic:'coat',col:'#7a5638',sale:63990,list:100000,cost:11500,k:'자켓'},
+  {n:'[시티 레저] 라운드 넥 라이트 다운 재킷 [블랙]',ic:'puffer',col:'#2a2a2a',sale:76990,list:110000,cost:14300,k:'경량패딩'},
+  {n:'[시티 레저] 논 퀼팅 다운 숏 패딩 재킷 [블랙]',ic:'puffer',col:'#1d1d1d',sale:119990,list:200000,cost:22800,k:'숏패딩',coat:1},
+  {n:'캐시미어 블렌드 머스큘린 체스터필드 롱 코트',ic:'coat',col:'#7d7f84',sale:127890,list:199800,cost:26800,k:'롱코트',coat:1}
+ ]};
+const PIECE_FEE=9000,OUTER_FEE=20000,DEPOSIT=30000,COUPON=5000; // 가격표 v4: 옷 1벌 9,000 · 아우터 1벌 20,000, 보증금 3만(카드 사전승인), 구매 쿠폰 5,000
+const mk=(pieces,outer)=>{const f=pieces*PIECE_FEE+outer*OUTER_FEE;return {pieces,outer,team:f,adj:f}};
+const PLANS={
+ ss:{2:mk(4,0),3:mk(6,0),4:mk(8,0)},
+ fw:{2:mk(4,1),3:mk(6,2),4:mk(8,2)}};
+const DAYN={2:'1박 2일',3:'2박 3일',4:'3박 4일'};
+const STORES=['무신사 스탠다드 홍대','무신사 스탠다드 성수','무신사 스탠다드 명동'];
+const COAT_UP=0,AIRPORT=7000,HOTEL=3000; // HOTEL: 제휴 호텔 프런트 반납(가정 요금)
+const RET_NAME={store:'아무 매장',airport:'김포공항',hotel:'제휴 호텔 프런트'};
+const RET_FEE={store:0,airport:AIRPORT,hotel:HOTEL}; // 코트 추가요금 없음(가격표 v4)
+// 운영자 가정값 (운영자 보기에서 바꿈)
+const WASH_P=5000,WEAR_P=1500,WASH_O=12000,WEAR_O=5000; // 세탁: 세탁특공대·런드리고 공식 소비자가 / 닳는 비용: 팀 가정
+const OP={plan:'team',fee:.03,dmg:.08,laborOrder:4000,laborSwap:0,margin:.3};
+const S={screen:'home',season:'ss',days:3,picked:[],outers:[],store:0,ret:'store',bought:[],sheet:false};
+
+const won=n=>(n<0?'−':'')+Math.abs(Math.round(n)).toLocaleString('ko-KR')+'원';
+const man=n=>(Math.round(n/1000)/10).toLocaleString('ko-KR')+'만 원';
+const plan=(s=S.season,d=S.days)=>PLANS[s][d];
+const pricePlan=(s=S.season,d=S.days)=>plan(s,d)[OP.plan];
+const icon=(it,size='')=>`<svg style="color:${it.col}" ${size}><use href="#${it.ic}"/></svg>`;
+
+// 주문 계산
+function order(){
+  const p=plan(),its=S.picked.map(i=>ITEMS[S.season][i]),ous=S.outers.map(i=>ITEMS.outer[i]);
+  const coatFee=OP.plan==='adj'?ous.filter(o=>o.coat).length*COAT_UP:0;
+  const air=RET_FEE[S.ret];
+  const pass=pricePlan(),pay=pass+coatFee+air;
+  const buySale=its.reduce((a,b)=>a+b.sale,0)+ous.reduce((a,b)=>a+b.sale,0);
+  const buyList=its.reduce((a,b)=>a+b.list,0)+ous.reduce((a,b)=>a+b.list,0);
+  const swaps=Math.max(0,Math.ceil(its.length/2)-1);
+  const rentPay=pass+coatFee;
+  const costs=[['카드 결제 수수료',pay*OP.fee],['세탁비·옷이 닳는 비용',its.length*(WASH_P+WEAR_P)+ous.length*(WASH_O+WEAR_O)],
+    ['직원 인건비',OP.laborOrder+swaps*OP.laborSwap],['망가짐·분실 대비',rentPay*OP.dmg],['반납 회수 물류',{store:0,airport:6000,hotel:2000}[S.ret]]];
+  const profit=pay-costs.reduce((a,[,v])=>a+v,0);
+  return {its,ous,pass,coatFee,air,pay,rentPay,buySale,buyList,swaps,costs,profit};
+}
+
+function go(screen){S.screen=screen;render();document.querySelector('.body')?.scrollTo(0,0);}
+function topBar(title,back){return `<div class="top">${back?`<button class="back" data-go="${back}" aria-label="뒤로">‹</button>`:'<span class="sp"></span>'}<div class="t">${title}</div><span class="sp"></span></div>`}
+function steps(n){return `<div class="steps">${[1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`}
+
+const SCREENS={
+ home(){
+  return `<div class="top"><div class="logo">MUSINSA</div></div>
+  <div class="body">
+   <div class="hero"><small>FIT TRIP · STYLE PASS</small><h2>짐은 가볍게,<br>코디는 매일 새로</h2><p>여행 일정만큼 무신사 스탠다드 옷을 빌려 입고, 매장에서 갈아입으세요. 마음에 들면 그대로 사 가면 됩니다.</p></div>
+   <div class="label">이렇게 이용해요</div>
+   <div class="how">
+    <div><b>1</b><span>여행 일정에 맞는 STYLE PASS를 고릅니다</span></div>
+    <div><b>2</b><span>입고 싶은 옷을 담고, 픽업 매장을 정합니다</span></div>
+    <div><b>3</b><span>매장에서 QR을 보여 주고 받습니다. 여행 중 다른 매장에서 갈아입을 수 있어요</span></div>
+    <div><b>4</b><span>매장·김포공항·제휴 호텔 프런트에 반납하고, 마음에 든 옷은 사 갑니다</span></div>
+   </div>
+   <div class="label">시즌</div>
+   <div class="choice">${[['ss','여름 S/S'],['fw','겨울 F/W']].map(([k,n])=>`<button data-season="${k}" aria-pressed="${S.season===k}">${n}</button>`).join('')}</div>
+   <p class="disc" style="margin-top:28px">수업 프로젝트용 프로토타입입니다. 무신사 공식 서비스가 아닙니다.</p>
+  </div>
+  <div class="cta"><button class="btn" data-go="pass">STYLE PASS 고르기</button></div>`;
+ },
+ pass(){
+  return `${topBar('STYLE PASS','home')}${steps(1)}
+  <div class="body">
+   <div class="seg" style="margin-top:4px">${[['ss','여름 S/S'],['fw','겨울 F/W']].map(([k,n])=>`<button data-season="${k}" aria-pressed="${S.season===k}">${n}</button>`).join('')}</div>
+   <div class="h1">여행 일정을 골라 주세요</div>
+   <p class="p">${S.season==='ss'?'하루 2코디까지 넉넉하게. 상의·하의·원피스를 자유롭게 고르세요.':'일반 옷에 아우터까지. 겹쳐 입기로 겨울 코디를 완성하세요.'}</p>
+   <div style="margin-top:16px">${[2,3,4].map(d=>{const q=plan(S.season,d),pr=pricePlan(S.season,d);
+     const avg=S.season==='ss'?24700:37640; // 가격표 v4 기준: 브랜드관 인기순 중앙값(여름 옷 24,700 · 겨울 일반 옷 37,640 · 아우터 109,900)
+     const buy=q.pieces*avg+q.outer*109900;
+     return `<button class="opt" data-days="${d}" aria-pressed="${S.days===d}">
+      <div class="r1"><span class="tt">${DAYN[d]}${d===3?'<span class="pill">인기</span>':''}</span><span class="pr">${won(pr)}</span></div>
+      <div class="ds">일반 옷 최대 ${q.pieces}벌${q.outer?` + 아우터 ${q.outer}벌`:''} · 옷 ${q.pieces}벌 × ${won(PIECE_FEE)}${q.outer?` + 아우터 ${q.outer}벌 × ${won(OUTER_FEE)}`:''}</div>
+      <div class="save">같은 옷을 사면 약 ${man(buy)} → ${Math.round(pr/buy*100)}% 가격</div>
+     </button>`}).join('')}</div>
+   <p class="mini">옷 1벌 ${won(PIECE_FEE)} · 아우터 1벌 ${won(OUTER_FEE)}, 최대 3박 4일까지 같은 가격이에요. 보증금 ${won(DEPOSIT)}(카드 사전승인).<br>"같은 옷을 사면"은 무신사 스탠다드 지금 판매가 평균으로 계산한 값입니다.</p>
+  </div>
+  <div class="cta"><button class="btn" data-go="pick">${DAYN[S.days]} · ${won(pricePlan())}로 옷 고르기</button></div>`;
+ },
+ pick(){
+  const p=plan(),list=ITEMS[S.season],full=S.picked.length>=p.pieces,oFull=S.outers.length>=p.outer;
+  const o=order();
+  return `${topBar('옷 고르기','pass')}${steps(2)}
+  <div class="body">
+   <div class="counter">일반 옷 ${S.picked.length} / ${p.pieces}벌${p.outer?` · 아우터 ${S.outers.length} / ${p.outer}벌`:''}<span>${full&&(!p.outer||oFull)?'다 골랐어요':'더 고를 수 있어요'}</span></div>
+   ${p.outer?`<div class="label">아우터</div><div class="grid">${ITEMS.outer.map((it,i)=>card(it,i,'o',S.outers.includes(i),oFull)).join('')}</div>`:''}
+   <div class="label">${p.outer?'일반 옷':'상의 · 하의 · 원피스'}</div>
+   <div class="grid">${list.map((it,i)=>card(it,i,'p',S.picked.includes(i),full)).join('')}</div>
+  </div>
+  <div class="cta"><div class="ctanote">고른 옷을 사면 <b>${won(o.buySale)}</b> · 빌리면 <b>${won(o.pass+o.coatFee)}</b></div>
+   <button class="btn" data-go="pay" ${S.picked.length?'':'disabled'}>${S.picked.length+S.outers.length}벌 담고 다음</button></div>`;
+ },
+ pay(){
+  const o=order();
+  const creditTxt=`마음에 든 옷을 사면 <b>${won(COUPON)} 쿠폰</b>을 드려요.`;
+  return `${topBar('주문 확인','pick')}${steps(3)}
+  <div class="body">
+   <div class="label">픽업 매장</div>
+   <div class="choice">${STORES.map((s,i)=>`<button data-store="${i}" aria-pressed="${S.store===i}">${s.replace('무신사 스탠다드 ','')}</button>`).join('')}</div>
+   <div class="label">반납</div>
+   <div class="choice"><button data-ret="store" aria-pressed="${S.ret==='store'}">아무 매장 (무료)</button><button data-ret="airport" aria-pressed="${S.ret==='airport'}">김포공항 (+${won(AIRPORT)})</button><button data-ret="hotel" aria-pressed="${S.ret==='hotel'}">제휴 호텔 프런트 (+${won(HOTEL)})</button></div>
+   ${S.ret==='hotel'?'<p class="mini" style="margin-top:8px">체크아웃 때 전용 가방에 담아 프런트에 맡기면 우리가 수거해 가요.</p>':''}
+   <div class="label">결제 금액</div>
+   <div class="field">
+    <div><div class="line"><span>STYLE PASS ${DAYN[S.days]}</span><span>${won(o.pass)}</span></div>
+    ${o.coatFee?`<div class="line"><span>코트 추가</span><span>${won(o.coatFee)}</span></div>`:''}
+    ${o.air?`<div class="line"><span>${S.ret==='hotel'?'호텔 프런트 반납':'김포공항 반납'}</span><span>${won(o.air)}</span></div>`:''}
+    <div class="sum"><span>총 결제</span><span>${won(o.pay)}</span></div></div>
+   </div>
+   <div class="note">같은 옷 ${o.its.length+o.ous.length}벌을 사면 <b>${won(o.buySale)}</b> (지금 판매가), 정가로는 ${won(o.buyList)}입니다.<br>${creditTxt}</div>
+   <p class="mini">보증금 ${won(DEPOSIT)}은 결제하지 않고 카드 사전승인만 합니다. 반납한 옷을 검수한 뒤 24시간 안에 풀어 드려요. 반납하지 않으면 판매가와의 차액을 청구합니다.</p>
+  </div>
+  <div class="cta"><button class="btn" data-go="done">${won(o.pay)} 결제하기</button></div>`;
+ },
+ done(){
+  const o=order(),all=[...o.its.map((it,i)=>({it,key:'p'+i})),...o.ous.map((it,i)=>({it,key:'o'+i}))];
+  const boughtItems=all.filter(x=>S.bought.includes(x.key)),bt=boughtItems.reduce((a,x)=>a+x.it.sale,0);
+  const credit=bt?Math.min(COUPON,bt):0;
+  return `${topBar('픽업 QR','')}${steps(4)}
+  <div class="body">
+   <div class="center"><div class="h1">${STORES[S.store]}에서<br>QR을 보여 주세요</div>
+   <div class="qr" aria-label="픽업 QR 코드 예시">${qr()}</div>
+   <p class="p">여행 중 다른 매장에서 ${o.swaps?`갈아입을 수 있어요`:'코디를 바꿀 수 있어요'} · 반납: ${RET_NAME[S.ret]}</p></div>
+   <div class="label">마음에 들면 사 가기</div>
+   <div class="bag">${all.map(x=>`<div class="bagi"><div class="img">${icon(x.it,'style="color:'+x.it.col+';width:70%"')}</div><div>${x.it.n}<div class="small">${won(x.it.sale)}</div></div><button class="bb" data-buy="${x.key}" aria-pressed="${S.bought.includes(x.key)}">${S.bought.includes(x.key)?'담음':'사기'}</button></div>`).join('')}</div>
+   ${bt?`<div class="note">고른 옷 ${won(bt)}${credit?` − 구매 쿠폰 ${won(credit)}`:''} = <b>${won(bt-credit)}</b> 결제</div>`:''}
+  </div>
+  <div class="cta"><button class="btn ghost" data-go="home">처음으로</button></div>`;
+ }
+};
+function card(it,i,kind,on,full){
+  const dis=!on&&full;
+  return `<button class="card ${dis?'disabled':''}" data-pick="${kind}${i}" aria-pressed="${on}" ${dis?'aria-disabled="true"':''}>
+   <div class="img">${icon(it)}<span class="chk">${on?'✓':''}</span>${it.k?`<span class="tag">${it.k}</span>`:''}</div>
+   <div class="brand">무신사 스탠다드</div><div class="name">${it.n}</div>
+   <div class="buyp">사면 ${won(it.sale)}${it.list>it.sale?`<s>${won(it.list)}</s>`:''}</div></button>`;
+}
+function qr(){let h='';let s=7;for(let y=0;y<21;y++)for(let x=0;x<21;x++){const f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);
+  let k;if(f){const a=x>13?x-14:x,b=y>13?y-14:y;k=(a===0||a===6||b===0||b===6)||(a>1&&a<5&&b>1&&b<5)}else{s=(s*1103515245+12345)&0x7fffffff;k=s%3===0}
+  h+=`<i class="${k?'k':''}"></i>`}return h}
+
+function sheet(){
+  const o=order(),buyEach=(S.season==='ss'?24700:31700)*2;
+  const gain=buyEach*OP.margin-COUPON;
+  let be;if(o.profit>=0)be=gain>=0?'아무도 안 사도 남아요':`안 사도 남지만, 사는 손님 1명마다 ${won(-gain)} 줄어요`;
+  else if(gain<=0)be='대여료를 빼 주면 사는 손님이 늘수록 손해예요';
+  else{const n=Math.ceil(-o.profit/gain*100);be=n<=100?`빌린 손님 100명 중 ${n}명이 사면 본전`:'모두 사도 못 메워요'}
+  return `<div class="in" role="dialog" aria-label="운영자 보기">
+   <h3>운영자 보기 <button data-sheet="0">닫기</button></h3>
+   <p class="small">손님 화면에는 안 보이는 숫자예요. 지금 담은 옷 기준으로 계산합니다.</p>
+   <p class="small" style="margin-top:14px">요금: 옷 1벌 ${won(PIECE_FEE)} · 아우터 1벌 ${won(OUTER_FEE)} · 구매 쿠폰 ${won(COUPON)} 고정 (가격표 v4)</p>
+   <div class="res ${o.profit>=0?'good':'bad'}"><div class="k">이 주문으로 무신사에 남는 돈 (대여만)</div><div class="v">${won(o.profit)}</div>
+    <div class="small">손님 결제 ${won(o.pay)}${o.costs.filter(([,v])=>v).map(([k,v])=>` − ${k} ${won(v)}`).join('')}</div></div>
+   <div class="res" style="background:var(--soft)"><div class="k">몇 명이 사야 본전?</div><div class="v" style="font-size:20px">${be}</div>
+    <div class="small">사는 손님 1명 평균 ${won(buyEach)} 구매, 판매 이익 ${Math.round(OP.margin*100)}% 가정</div></div>
+   <div class="res" style="background:var(--soft)"><div class="k">손님 입장</div><div class="v" style="font-size:20px">${o.buySale?`사는 값의 ${Math.round(o.rentPay/o.buySale*100)}%`:'옷을 담아 주세요'}</div>
+    <div class="small">같은 옷 지금 판매가 ${won(o.buySale)} · 정가 ${won(o.buyList)}</div></div>
+   <p class="small" style="margin-top:12px">가정: 결제 수수료 3%, 망가짐·분실 대비 요금의 8%, 주문당 인건비 4,000원, 세탁비는 세탁특공대·런드리고 공식 소비자가(옷 1벌 5,000 · 아우터 12,000), 옷이 닳는 비용은 옷 1,500 · 아우터 5,000(팀 가정). 매장 임대료·배송비 미포함.</p>
+  </div>`;
+}
+
+function render(){
+  const app=document.getElementById('app');
+  app.innerHTML=SCREENS[S.screen]()+(S.screen!=='home'?`<button class="fab" data-sheet="1">운영자 보기</button>`:'')+`<div class="sheet" ${S.sheet?'':'hidden'} data-sheet-bg>${S.sheet?sheet():''}</div>`;
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-sheet-bg]');if(!t)return;
+  const d=t.dataset;
+  if(d.sheetBg!==undefined&&e.target===t){S.sheet=false;return render();}
+  if(d.go){if(d.go==='pass'&&S.screen==='home'){} return go(d.go);}
+  if(d.season){if(S.season!==d.season){S.season=d.season;S.picked=[];S.outers=[];S.bought=[];}return render();}
+  if(d.days){S.days=+d.days;const p=plan();S.picked=S.picked.slice(0,p.pieces);S.outers=S.outers.slice(0,p.outer);return render();}
+  if(d.pick){const k=d.pick[0],i=+d.pick.slice(1),arr=k==='p'?S.picked:S.outers,max=k==='p'?plan().pieces:plan().outer;
+    const at=arr.indexOf(i);if(at>=0)arr.splice(at,1);else if(arr.length<max)arr.push(i);S.bought=[];return render();}
+  if(d.store)return (S.store=+d.store,render());
+  if(d.ret)return (S.ret=d.ret,render());
+  if(d.buy){const at=S.bought.indexOf(d.buy);at>=0?S.bought.splice(at,1):S.bought.push(d.buy);return render();}
+  if(d.sheet){S.sheet=d.sheet==='1';return render();}
+  if(d.opPlan){OP.plan=d.opPlan;return render();}
+  if(d.opCredit!==undefined){OP.credit=+d.opCredit;return render();}
+});
+render();
+</script>
+</body>
+</html>
