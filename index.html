@@ -143,19 +143,19 @@ const ITEMS={
   {n:'[시티 레저] 논 퀼팅 다운 숏 패딩 재킷 [블랙]',ic:'puffer',col:'#1d1d1d',sale:119990,list:200000,cost:22800,k:'숏패딩',coat:1},
   {n:'캐시미어 블렌드 머스큘린 체스터필드 롱 코트',ic:'coat',col:'#7d7f84',sale:127890,list:199800,cost:26800,k:'롱코트',coat:1}
  ]};
-const PIECE_FEE=9000,OUTER_FEE=20000,DEPOSIT=30000,COUPON=5000; // 가격표 v4: 옷 1벌 9,000 · 아우터 1벌 20,000, 보증금 3만(카드 사전승인), 구매 쿠폰 5,000
-const mk=(pieces,outer)=>{const f=pieces*PIECE_FEE+outer*OUTER_FEE;return {pieces,outer,team:f,adj:f}};
+const DEPOSIT=30000,COUPON=5000; // 가격표 v4: 보증금 3만(카드 사전승인), 구매 쿠폰 5,000
+const mk=(pieces,outer,f)=>({pieces,outer,team:f,adj:f}); // 여름 1박2일 3만 + 하루마다 1만 / 겨울 +아우터 1벌 1.5만·2벌 2.5만 (3박4일 할인)
 const PLANS={
- ss:{2:mk(4,0),3:mk(6,0),4:mk(8,0)},
- fw:{2:mk(4,1),3:mk(6,2),4:mk(8,2)}};
+ ss:{2:mk(4,0,30000),3:mk(6,0,40000),4:mk(8,0,50000)},
+ fw:{2:mk(4,1,45000),3:mk(6,2,65000),4:mk(8,2,75000)}};
 const DAYN={2:'1박 2일',3:'2박 3일',4:'3박 4일'};
 const STORES=['무신사 스탠다드 홍대','무신사 스탠다드 성수','무신사 스탠다드 명동'];
 const COAT_UP=0,AIRPORT=7000,HOTEL=3000; // HOTEL: 제휴 호텔 프런트 반납(가정 요금)
 const RET_NAME={store:'아무 매장',airport:'김포공항',hotel:'제휴 호텔 프런트'};
 const RET_FEE={store:0,airport:AIRPORT,hotel:HOTEL}; // 코트 추가요금 없음(가격표 v4)
 // 운영자 가정값 (운영자 보기에서 바꿈)
-const WASH_P=5000,WEAR_P=1500,WASH_O=12000,WEAR_O=5000; // 세탁: 세탁특공대·런드리고 공식 소비자가 / 닳는 비용: 팀 가정
-const OP={plan:'team',fee:.03,dmg:.08,laborOrder:4000,laborSwap:0,margin:.3};
+const WASH_P=5000,WEAR_P=0,WASH_O=12000,WEAR_O=0; // 세탁: 세탁특공대·런드리고 공식 소비자가 / 닳는 비용: 팀 가정
+const OP={plan:'team',fee:.03,dmg:0,laborOrder:4000,laborSwap:0,margin:.3};
 const S={screen:'home',season:'ss',days:3,picked:[],outers:[],store:0,ret:'store',bought:[],sheet:false};
 
 const won=n=>(n<0?'−':'')+Math.abs(Math.round(n)).toLocaleString('ko-KR')+'원';
@@ -174,7 +174,7 @@ function order(){
   const buyList=its.reduce((a,b)=>a+b.list,0)+ous.reduce((a,b)=>a+b.list,0);
   const swaps=Math.max(0,Math.ceil(its.length/2)-1);
   const rentPay=pass+coatFee;
-  const costs=[['카드 결제 수수료',pay*OP.fee],['세탁비·옷이 닳는 비용',its.length*(WASH_P+WEAR_P)+ous.length*(WASH_O+WEAR_O)],
+  const costs=[['카드 결제 수수료',pay*OP.fee],['세탁비',its.length*(WASH_P+WEAR_P)+ous.length*(WASH_O+WEAR_O)],
     ['직원 인건비',OP.laborOrder+swaps*OP.laborSwap],['망가짐·분실 대비',rentPay*OP.dmg],['반납 회수 물류',{store:0,airport:6000,hotel:2000}[S.ret]]];
   const profit=pay-costs.reduce((a,[,v])=>a+v,0);
   return {its,ous,pass,coatFee,air,pay,rentPay,buySale,buyList,swaps,costs,profit};
@@ -213,10 +213,10 @@ const SCREENS={
      const buy=q.pieces*avg+q.outer*109900;
      return `<button class="opt" data-days="${d}" aria-pressed="${S.days===d}">
       <div class="r1"><span class="tt">${DAYN[d]}${d===3?'<span class="pill">인기</span>':''}</span><span class="pr">${won(pr)}</span></div>
-      <div class="ds">일반 옷 최대 ${q.pieces}벌${q.outer?` + 아우터 ${q.outer}벌`:''} · 옷 ${q.pieces}벌 × ${won(PIECE_FEE)}${q.outer?` + 아우터 ${q.outer}벌 × ${won(OUTER_FEE)}`:''}</div>
+      <div class="ds">일반 옷 최대 ${q.pieces}벌${q.outer?` + 아우터 ${q.outer}벌`:''} · 1박 2일 대비 ${(pr/pricePlan(S.season,2)).toFixed(1)}배</div>
       <div class="save">같은 옷을 사면 약 ${man(buy)} → ${Math.round(pr/buy*100)}% 가격</div>
      </button>`}).join('')}</div>
-   <p class="mini">옷 1벌 ${won(PIECE_FEE)} · 아우터 1벌 ${won(OUTER_FEE)}, 최대 3박 4일까지 같은 가격이에요. 보증금 ${won(DEPOSIT)}(카드 사전승인).<br>"같은 옷을 사면"은 무신사 스탠다드 지금 판매가 평균으로 계산한 값입니다.</p>
+   <p class="mini">길게 빌릴수록 하루당 가격이 내려가요. 보증금 ${won(DEPOSIT)}(카드 사전승인).<br>"같은 옷을 사면"은 무신사 스탠다드 지금 판매가 평균으로 계산한 값입니다.</p>
   </div>
   <div class="cta"><button class="btn" data-go="pick">${DAYN[S.days]} · ${won(pricePlan())}로 옷 고르기</button></div>`;
  },
@@ -291,14 +291,14 @@ function sheet(){
   return `<div class="in" role="dialog" aria-label="운영자 보기">
    <h3>운영자 보기 <button data-sheet="0">닫기</button></h3>
    <p class="small">손님 화면에는 안 보이는 숫자예요. 지금 담은 옷 기준으로 계산합니다.</p>
-   <p class="small" style="margin-top:14px">요금: 옷 1벌 ${won(PIECE_FEE)} · 아우터 1벌 ${won(OUTER_FEE)} · 구매 쿠폰 ${won(COUPON)} 고정 (가격표 v4)</p>
+   <p class="small" style="margin-top:14px">요금: 여름 3만 + 하루마다 1만, 겨울은 아우터 1벌 +1.5만 · 2벌 +2.5만 · 구매 쿠폰 ${won(COUPON)} 고정 (가격표 v4)</p>
    <div class="res ${o.profit>=0?'good':'bad'}"><div class="k">이 주문으로 무신사에 남는 돈 (대여만)</div><div class="v">${won(o.profit)}</div>
     <div class="small">손님 결제 ${won(o.pay)}${o.costs.filter(([,v])=>v).map(([k,v])=>` − ${k} ${won(v)}`).join('')}</div></div>
    <div class="res" style="background:var(--soft)"><div class="k">몇 명이 사야 본전?</div><div class="v" style="font-size:20px">${be}</div>
     <div class="small">사는 손님 1명 평균 ${won(buyEach)} 구매, 판매 이익 ${Math.round(OP.margin*100)}% 가정</div></div>
    <div class="res" style="background:var(--soft)"><div class="k">손님 입장</div><div class="v" style="font-size:20px">${o.buySale?`사는 값의 ${Math.round(o.rentPay/o.buySale*100)}%`:'옷을 담아 주세요'}</div>
     <div class="small">같은 옷 지금 판매가 ${won(o.buySale)} · 정가 ${won(o.buyList)}</div></div>
-   <p class="small" style="margin-top:12px">가정: 결제 수수료 3%, 망가짐·분실 대비 요금의 8%, 주문당 인건비 4,000원, 세탁비는 세탁특공대·런드리고 공식 소비자가(옷 1벌 5,000 · 아우터 12,000), 옷이 닳는 비용은 옷 1,500 · 아우터 5,000(팀 가정). 매장 임대료·배송비 미포함.</p>
+   <p class="small" style="margin-top:12px">가정: 결제 수수료 3%, 주문당 인건비 4,000원, 세탁비는 세탁특공대·런드리고 공식 소비자가(옷 1벌 5,000 · 아우터 12,000), 옷이 닳는 비용·손상 대비는 팀 결정으로 뺌. 매장 임대료·배송비 미포함.</p>
   </div>`;
 }
 
