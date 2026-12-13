@@ -31,10 +31,33 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .p{font-size:14px;color:var(--sub);margin-top:6px;line-height:1.5}
 .label{font-size:14px;font-weight:700;margin:22px 0 10px}
 /* 홈 */
-.hero{margin:0 -16px;padding:30px 20px 26px;background:#111;color:#fff}
-.hero small{font-size:12px;font-weight:700;color:#7fb8ff}
-.hero h2{font-size:28px;line-height:1.2;font-weight:800;margin:8px 0 10px;letter-spacing:-.5px}
-.hero p{font-size:14px;color:#cfcfcf;line-height:1.5}
+/* 무신사 스토어 느낌: 검은 글로벌 바 → 브랜드 줄 → 카테고리 탭 */
+.gbar{background:#000;color:#fff;height:40px;display:flex;align-items:center;gap:16px;padding:0 14px;flex:none;font-size:13px;font-weight:700;padding-top:env(safe-area-inset-top,0px);box-sizing:content-box}
+.gbar b{font-size:16px;font-weight:900;letter-spacing:-.2px}
+.gbar span{color:#9a9a9a}.gbar span.on{color:#fff}
+.bbar{height:50px;display:flex;align-items:center;gap:14px;padding:0 14px;flex:none}
+.bbar .wm{flex:1;font-size:19px;font-weight:700;letter-spacing:-.5px}
+.bbar .wm small{font-size:11px;font-weight:700;border:1px solid #000;padding:1px 5px;margin-left:6px;vertical-align:3px;letter-spacing:0}
+.bbar svg{width:22px;height:22px}
+.cats{display:flex;gap:20px;padding:0 14px;overflow-x:auto;flex:none;border-bottom:1px solid var(--line);scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{padding:10px 0 9px;font-size:14px;font-weight:600;color:#8a8a8a;white-space:nowrap;border-bottom:2px solid transparent}
+.cats button[aria-pressed="true"]{color:#000;border-color:#000}
+.hero{margin:0 -16px;background:#000;color:#fff;display:grid;grid-template-columns:1fr 132px;min-height:236px;overflow:hidden}
+.hero .tx{padding:26px 0 24px 18px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero small{font-size:12px;font-weight:700;color:#bdbdbd}
+.hero h2{font-size:29px;line-height:1.18;font-weight:800;margin:8px 0 10px;letter-spacing:-.8px}
+.hero p{font-size:13px;color:#cfcfcf;line-height:1.5}
+.hero .art{position:relative}
+.hero .art svg{position:absolute;width:150px;height:150px}
+.hero .art svg:nth-child(1){right:-16px;top:8px;transform:rotate(-8deg)}
+.hero .art svg:nth-child(2){right:18px;bottom:-22px;width:120px;height:120px;transform:rotate(6deg)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 10px}
+.sec h3{font-size:17px;font-weight:800;letter-spacing:-.3px}.sec span{font-size:12px;color:var(--sub)}
+.rank{display:grid;grid-auto-flow:column;grid-auto-columns:31%;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}
+.rank::-webkit-scrollbar{display:none}
+.rank .img i{position:absolute;left:0;bottom:0;background:#000;color:#fff;font-style:normal;font-size:12px;font-weight:800;min-width:20px;height:20px;display:grid;place-items:center}
+.pr2{font-size:13px;font-weight:800;margin-top:4px}.pr2 em{font-style:normal;color:var(--sale);margin-right:4px}
 .how{display:grid;gap:10px;margin-top:6px}
 .how div{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:14px;line-height:1.45}
 .how b{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px}
@@ -53,7 +76,10 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 /* 상품 그리드 */
 .counter{position:sticky;top:0;background:#fff;z-index:2;margin:0 -16px;padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:14px;font-weight:700}
 .counter span{color:var(--sub);font-weight:500}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 10px;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 6px;margin-top:12px}
+.grid .chk{width:22px;height:22px;right:6px;top:6px;font-size:12px}
+.grid .tag{left:0;top:auto;bottom:0;background:#000}
+.grid .img svg{width:70%}
 .card{text-align:left;display:block;width:100%}
 .img{background:var(--soft);aspect-ratio:5/6;display:flex;align-items:center;justify-content:center;position:relative;border-radius:2px}
 .img svg{width:60%}
@@ -61,8 +87,8 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .chk{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;border:1.5px solid #bbb;background:#fff;display:grid;place-items:center;font-size:14px;font-weight:800}
 .card[aria-pressed="true"] .chk{background:var(--ink);border-color:var(--ink);color:#fff}
 .tag{position:absolute;left:6px;top:6px;font-size:10px;font-weight:700;background:var(--accent);color:#fff;padding:3px 6px}
-.brand{font-size:12px;font-weight:700;margin-top:8px}
-.name{font-size:12px;color:var(--sub);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}
+.brand{font-size:11px;font-weight:700;margin-top:7px}
+.name{font-size:11px;color:#555;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}
 .buyp{font-size:13px;margin-top:5px}.buyp s{color:var(--mute);font-size:11px;margin-left:4px}
 .disabled{opacity:.35}
 /* 결제 */
@@ -159,7 +185,7 @@ const RET_FEE={store:0,airport:AIRPORT,hotel:HOTEL}; // 코트 추가요금 없�
 // 운영자 가정값 (운영자 보기에서 바꿈)
 const WASH_P=5000,WEAR_P=0,WASH_O=12000,WEAR_O=0; // 세탁: 세탁특공대·런드리고 공식 소비자가 / 닳는 비용: 팀 가정
 const OP={plan:'team',fee:.03,dmg:0,laborOrder:4000,laborSwap:0,margin:.3};
-const S={screen:'home',season:'ss',days:3,picked:[],outers:[],store:0,ret:'store',bought:[],sheet:false};
+const S={screen:'home',season:'ss',days:3,picked:[],outers:[],store:0,ret:'store',bought:[],sheet:false,cat:'all'};
 
 const won=n=>(n<0?'−':'')+Math.abs(Math.round(n)).toLocaleString('ko-KR')+'원';
 const man=n=>(Math.round(n/1000)/10).toLocaleString('ko-KR')+'만 원';
@@ -185,14 +211,27 @@ function order(){
 
 function go(screen){S.screen=screen;render();document.querySelector('.body')?.scrollTo(0,0);}
 function topBar(title,back){return `<div class="top">${back?`<button class="back" data-go="${back}" aria-label="뒤로">‹</button>`:'<span class="sp"></span>'}<div class="t">${title}</div><span class="sp"></span></div>`}
+const IC_HEART='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>';
+const IC_SEARCH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>';
+function storeTop(){return `<div class="gbar"><b>MUSINSA</b><span class="on">FIT TRIP</span></div>
+  <div class="bbar"><div class="wm">musinsa standard<small>FIT TRIP</small></div>${IC_HEART}${IC_SEARCH}</div>`}
+const CAT={tee:'top',shirt:'top',knit:'top',pants:'bottom',dress:'dress',coat:'outer',puffer:'outer'};
+const off=it=>it.list>it.sale?Math.round((1-it.sale/it.list)*100):0;
+const price=it=>`<div class="pr2">${off(it)?`<em>${off(it)}%</em>`:''}${it.sale.toLocaleString('ko-KR')}원</div>`;
 function steps(n){return `<div class="steps">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`}
 
 const SCREENS={
  home(){
-  return `<div class="top"><div class="logo">MUSINSA</div></div>
+  const art=S.season==='fw'?[ITEMS.outer[3],ITEMS.fw[3]]:[ITEMS.ss[3],ITEMS.ss[4]];
+  const top=[...(S.season==='fw'?ITEMS.outer.slice(1,3):[]),...ITEMS[S.season]].slice(0,6);
+  return `${storeTop()}
+  <div class="cats">${[['ss','여름 S/S'],['fw','겨울 F/W']].map(([k,n])=>`<button data-season="${k}" aria-pressed="${S.season===k}">${n}</button>`).join('')}</div>
   <div class="body">
-   <div class="hero"><small>FIT TRIP · STYLE PASS</small><h2>짐은 가볍게,<br>코디는 매일 새로</h2><p>여행 일정만큼 무신사 스탠다드 옷을 빌려 입고, 매장에서 갈아입으세요. 마음에 들면 그대로 사 가면 됩니다.</p></div>
-   <div class="label">이렇게 이용해요</div>
+   <div class="hero"><div class="tx"><small>STYLE PASS</small><h2>짐은 가볍게,<br>코디는 매일 새로</h2><p>여행 일정만큼 빌려 입고,<br>마음에 들면 그대로 사 가세요.</p></div>
+    <div class="art">${art.map(it=>icon(it)).join('')}</div></div>
+   <div class="sec"><h3>지금 많이 빌리는 옷</h3><span>${S.season==='fw'?'겨울':'여름'} 기준</span></div>
+   <div class="rank">${top.map((it,i)=>`<div><div class="img">${icon(it)}<i>${i+1}</i></div><div class="name">${it.n}</div>${price(it)}</div>`).join('')}</div>
+   <div class="sec"><h3>이렇게 이용해요</h3></div>
    <div class="how">
     <div><b>1</b><span><strong>패스 선택</strong><br>여행 일정에 맞는 STYLE PASS를 고릅니다</span></div>
     <div><b>2</b><span><strong>앱 결제·승인</strong><br>옷을 담고 결제합니다. 보증금은 카드 사전승인만 해요</span></div>
@@ -200,16 +239,14 @@ const SCREENS={
     <div><b>4</b><span><strong>환복</strong><br>매장에서 갈아입고, 여행 중 다른 매장에서 바꿔 입어요. 마음에 든 옷은 반납 전에 앱에서 바로 사요</span></div>
     <div><b>5</b><span><strong>반납 및 검수</strong><br>매장·김포공항·제휴 호텔 프런트에 반납하면 검수 후 보증금을 풀어 드려요</span></div>
    </div>
-   <div class="label">시즌</div>
-   <div class="choice">${[['ss','여름 S/S'],['fw','겨울 F/W']].map(([k,n])=>`<button data-season="${k}" aria-pressed="${S.season===k}">${n}</button>`).join('')}</div>
    <p class="disc" style="margin-top:28px">수업 프로젝트용 프로토타입입니다. 무신사 공식 서비스가 아닙니다.</p>
   </div>
   <div class="cta"><button class="btn" data-go="pass">STYLE PASS 고르기</button></div>`;
  },
  pass(){
   return `${topBar('STYLE PASS','home')}${steps(1)}
+  <div class="cats" style="margin-top:6px">${[['ss','여름 S/S'],['fw','겨울 F/W']].map(([k,n])=>`<button data-season="${k}" aria-pressed="${S.season===k}">${n}</button>`).join('')}</div>
   <div class="body">
-   <div class="seg" style="margin-top:4px">${[['ss','여름 S/S'],['fw','겨울 F/W']].map(([k,n])=>`<button data-season="${k}" aria-pressed="${S.season===k}">${n}</button>`).join('')}</div>
    <div class="h1">여행 일정을 골라 주세요</div>
    <p class="p">${S.season==='ss'?'하루 2코디까지 넉넉하게. 상의·하의·원피스를 자유롭게 고르세요.':'일반 옷에 아우터까지. 겹쳐 입기로 겨울 코디를 완성하세요.'}</p>
    <div style="margin-top:16px">${[2,3,4].map(d=>{const q=plan(S.season,d),pr=pricePlan(S.season,d);
@@ -227,12 +264,16 @@ const SCREENS={
  pick(){
   const p=plan(),list=ITEMS[S.season],full=S.picked.length>=p.pieces,oFull=S.outers.length>=p.outer;
   const o=order();
+  const tabs=[['all','전체'],...(p.outer?[['outer','아우터']]:[]),['top','상의'],['bottom','바지'],...(S.season==='ss'?[['dress','원피스']]:[])];
+  const show=it=>S.cat==='all'||CAT[it.ic]===S.cat;
+  const outs=p.outer?ITEMS.outer.map((it,i)=>show(it)?card(it,i,'o',S.outers.includes(i),oFull):'').join(''):'';
+  const reg=list.map((it,i)=>show(it)?card(it,i,'p',S.picked.includes(i),full):'').join('');
   return `${topBar('옷 고르기','pass')}${steps(2)}
+  <div class="cats" style="margin-top:6px">${tabs.map(([k,n])=>`<button data-cat="${k}" aria-pressed="${S.cat===k}">${n}</button>`).join('')}</div>
   <div class="body">
    <div class="counter">일반 옷 ${S.picked.length} / ${p.pieces}벌${p.outer?` · 아우터 ${S.outers.length} / ${p.outer}벌`:''}<span>${full&&(!p.outer||oFull)?'다 골랐어요':'더 고를 수 있어요'}</span></div>
-   ${p.outer?`<div class="label">아우터</div><div class="grid">${ITEMS.outer.map((it,i)=>card(it,i,'o',S.outers.includes(i),oFull)).join('')}</div>`:''}
-   <div class="label">${p.outer?'일반 옷':'상의 · 하의 · 원피스'}</div>
-   <div class="grid">${list.map((it,i)=>card(it,i,'p',S.picked.includes(i),full)).join('')}</div>
+   ${outs?`<div class="sec"><h3>아우터</h3><span>${p.outer}벌까지</span></div><div class="grid">${outs}</div>`:''}
+   ${reg?`<div class="sec"><h3>${p.outer?'일반 옷':'상의 · 하의 · 원피스'}</h3><span>${p.pieces}벌까지</span></div><div class="grid">${reg}</div>`:''}
   </div>
   <div class="cta"><div class="ctanote">고른 옷을 사면 <b>${won(o.buySale)}</b> · 빌리면 <b>${won(o.pass+o.coatFee)}</b></div>
    <button class="btn" data-go="pay" ${S.picked.length?'':'disabled'}>${S.picked.length+S.outers.length}벌 담고 다음</button></div>`;
@@ -282,7 +323,7 @@ const SCREENS={
    <div class="h1">매장에서 갈아입고<br>가볍게 여행하세요</div>
    <p class="p">피팅룸에서 바로 환복하고, 입던 옷은 캐리어 보관함에 맡겨요. 여행 중 다른 FIT TRIP 매장에서 QR을 보여 주면 코디를 바꿀 수 있어요.</p>
    <div class="label">빌린 옷 · 반납 전에 한 번 눌러 구매</div>
-   <div class="bag">${all.map(x=>`<div class="bagi"><div class="img">${icon(x.it,'style="color:'+x.it.col+';width:70%"')}</div><div>${x.it.n}<div class="small">${won(x.it.sale)}</div></div><button class="bb" data-buy="${x.key}" aria-pressed="${S.bought.includes(x.key)}">${S.bought.includes(x.key)?'구매함':'구매'}</button></div>`).join('')}</div>
+   <div class="bag">${all.map(x=>`<div class="bagi"><div class="img">${icon(x.it,'style="color:'+x.it.col+';width:70%"')}</div><div><div class="name" style="margin:0">${x.it.n}</div>${price(x.it)}</div><button class="bb" data-buy="${x.key}" aria-pressed="${S.bought.includes(x.key)}">${S.bought.includes(x.key)?'구매함':'구매'}</button></div>`).join('')}</div>
    ${bt?`<div class="note">고른 옷 ${won(bt)}${credit?` − 첫 이용 쿠폰 ${won(credit)}`:''} = <b>${won(bt-credit)}</b> 결제 · 산 옷은 반납하지 않아도 돼요</div>`:''}
   </div>
   <div class="cta"><button class="btn" data-go="ret">반납하기</button></div>`;
@@ -307,7 +348,7 @@ function card(it,i,kind,on,full){
   return `<button class="card ${dis?'disabled':''}" data-pick="${kind}${i}" aria-pressed="${on}" ${dis?'aria-disabled="true"':''}>
    <div class="img">${icon(it)}<span class="chk">${on?'✓':''}</span>${it.k?`<span class="tag">${it.k}</span>`:''}</div>
    <div class="brand">무신사 스탠다드</div><div class="name">${it.n}</div>
-   <div class="buyp">사면 ${won(it.sale)}${it.list>it.sale?`<s>${won(it.list)}</s>`:''}</div></button>`;
+   ${price(it)}</button>`;
 }
 function qr(){let h='';let s=7;for(let y=0;y<21;y++)for(let x=0;x<21;x++){const f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);
   let k;if(f){const a=x>13?x-14:x,b=y>13?y-14:y;k=(a===0||a===6||b===0||b===6)||(a>1&&a<5&&b>1&&b<5)}else{s=(s*1103515245+12345)&0x7fffffff;k=s%3===0}
@@ -346,7 +387,8 @@ document.addEventListener('click',e=>{
   const d=t.dataset;
   if(d.sheetBg!==undefined&&e.target===t){S.sheet=false;return render();}
   if(d.go){if(d.go==='pass'&&S.screen==='home'){} return go(d.go);}
-  if(d.season){if(S.season!==d.season){S.season=d.season;S.picked=[];S.outers=[];S.bought=[];}return render();}
+  if(d.season){if(S.season!==d.season){S.season=d.season;S.picked=[];S.outers=[];S.bought=[];S.cat='all';}return render();}
+  if(d.cat){S.cat=d.cat;return render();}
   if(d.days){S.days=+d.days;const p=plan();S.picked=S.picked.slice(0,p.pieces);S.outers=S.outers.slice(0,p.outer);return render();}
   if(d.pick){const k=d.pick[0],i=+d.pick.slice(1),arr=k==='p'?S.picked:S.outers,max=k==='p'?plan().pieces:plan().outer;
     const at=arr.indexOf(i);if(at>=0)arr.splice(at,1);else if(arr.length<max)arr.push(i);S.bought=[];return render();}
