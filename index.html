@@ -84,6 +84,9 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .bagi .img{aspect-ratio:auto;height:56px}
 .bagi .bb{font-size:12px;padding:8px 10px;border:1px solid var(--ink);border-radius:4px;font-weight:700;white-space:nowrap}
 .bagi .bb[aria-pressed="true"]{background:var(--ink);color:#fff}
+.tl{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;font-size:14px}
+.tl i{width:24px;height:24px;border-radius:50%;border:1.5px solid #ccc;display:grid;place-items:center;font-size:12px;font-style:normal;font-weight:800}
+.tl i.on{background:var(--ok);border-color:var(--ok);color:#fff}
 /* 운영자 보기 */
 .fab{position:absolute;right:12px;bottom:calc(132px + env(safe-area-inset-bottom,0px));z-index:5;background:var(--accent);color:#fff;font-size:13px;font-weight:700;padding:10px 14px;border-radius:22px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 .sheet{position:absolute;inset:0;z-index:10;background:rgba(0,0,0,.4);display:flex;align-items:flex-end}
@@ -143,13 +146,13 @@ const ITEMS={
   {n:'[시티 레저] 논 퀼팅 다운 숏 패딩 재킷 [블랙]',ic:'puffer',col:'#1d1d1d',sale:119990,list:200000,cost:22800,k:'숏패딩',coat:1},
   {n:'캐시미어 블렌드 머스큘린 체스터필드 롱 코트',ic:'coat',col:'#7d7f84',sale:127890,list:199800,cost:26800,k:'롱코트',coat:1}
  ]};
-const DEPOSIT=30000,COUPON=5000; // 가격표 v4: 보증금 3만(카드 사전승인), 구매 쿠폰 5,000
+const DEPOSIT=30000,COUPON=5000; // 발표 9장: 보증금 1건 3만(카드 사전승인), 구매 쿠폰 첫 이용 고객 1회 5,000
 const mk=(pieces,outer,f)=>({pieces,outer,team:f,adj:f}); // 여름 1박2일 3만 + 하루마다 1만 / 겨울 +아우터 1벌 1.5만·2벌 2.5만 (3박4일 할인)
 const PLANS={
  ss:{2:mk(4,0,30000),3:mk(6,0,40000),4:mk(8,0,50000)},
  fw:{2:mk(4,1,45000),3:mk(6,2,65000),4:mk(8,2,75000)}};
 const DAYN={2:'1박 2일',3:'2박 3일',4:'3박 4일'};
-const STORES=['무신사 스탠다드 홍대','무신사 스탠다드 성수','무신사 스탠다드 명동'];
+const STORES=['무신사 스탠다드 홍대','무신사 스탠다드 한남','무신사 스탠다드 명동중앙','무신사 스탠다드 성수','무신사 스탠다드 강남','김포공항 FIT TRIP 락커']; // 발표 5장 허브·위성 거점
 const COAT_UP=0,AIRPORT=7000,HOTEL=3000; // HOTEL: 제휴 호텔 프런트 반납(가정 요금)
 const RET_NAME={store:'아무 매장',airport:'김포공항',hotel:'제휴 호텔 프런트'};
 const RET_FEE={store:0,airport:AIRPORT,hotel:HOTEL}; // 코트 추가요금 없음(가격표 v4)
@@ -182,7 +185,7 @@ function order(){
 
 function go(screen){S.screen=screen;render();document.querySelector('.body')?.scrollTo(0,0);}
 function topBar(title,back){return `<div class="top">${back?`<button class="back" data-go="${back}" aria-label="뒤로">‹</button>`:'<span class="sp"></span>'}<div class="t">${title}</div><span class="sp"></span></div>`}
-function steps(n){return `<div class="steps">${[1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`}
+function steps(n){return `<div class="steps">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`}
 
 const SCREENS={
  home(){
@@ -191,10 +194,11 @@ const SCREENS={
    <div class="hero"><small>FIT TRIP · STYLE PASS</small><h2>짐은 가볍게,<br>코디는 매일 새로</h2><p>여행 일정만큼 무신사 스탠다드 옷을 빌려 입고, 매장에서 갈아입으세요. 마음에 들면 그대로 사 가면 됩니다.</p></div>
    <div class="label">이렇게 이용해요</div>
    <div class="how">
-    <div><b>1</b><span>여행 일정에 맞는 STYLE PASS를 고릅니다</span></div>
-    <div><b>2</b><span>입고 싶은 옷을 담고, 픽업 매장을 정합니다</span></div>
-    <div><b>3</b><span>매장에서 QR을 보여 주고 받습니다. 여행 중 다른 매장에서 갈아입을 수 있어요</span></div>
-    <div><b>4</b><span>매장·김포공항·제휴 호텔 프런트에 반납하고, 마음에 든 옷은 사 갑니다</span></div>
+    <div><b>1</b><span><strong>패스 선택</strong><br>여행 일정에 맞는 STYLE PASS를 고릅니다</span></div>
+    <div><b>2</b><span><strong>앱 결제·승인</strong><br>옷을 담고 결제합니다. 보증금은 카드 사전승인만 해요</span></div>
+    <div><b>3</b><span><strong>매장 QR 픽업</strong><br>매장에서 QR을 보여 주고 옷을 받습니다</span></div>
+    <div><b>4</b><span><strong>환복</strong><br>매장에서 갈아입고, 여행 중 다른 매장에서 바꿔 입어요. 마음에 든 옷은 반납 전에 앱에서 바로 사요</span></div>
+    <div><b>5</b><span><strong>반납 및 검수</strong><br>매장·김포공항·제휴 호텔 프런트에 반납하면 검수 후 보증금을 풀어 드려요</span></div>
    </div>
    <div class="label">시즌</div>
    <div class="choice">${[['ss','여름 S/S'],['fw','겨울 F/W']].map(([k,n])=>`<button data-season="${k}" aria-pressed="${S.season===k}">${n}</button>`).join('')}</div>
@@ -235,9 +239,11 @@ const SCREENS={
  },
  pay(){
   const o=order();
-  const creditTxt=`마음에 든 옷을 사면 <b>${won(COUPON)} 쿠폰</b>을 드려요.`;
-  return `${topBar('주문 확인','pick')}${steps(3)}
+  const creditTxt=`마음에 든 옷은 반납 전에 앱에서 한 번 눌러 살 수 있어요. 첫 이용 고객은 <b>${won(COUPON)} 쿠폰</b>(1회)을 드려요.`;
+  return `${topBar('주문 확인','pick')}${steps(2)}
   <div class="body">
+   <div class="label">받는 방법</div>
+   <div class="choice"><button aria-pressed="true">매장 QR 픽업</button><button disabled aria-disabled="true" style="color:var(--mute)">숙소 배송 (준비 중)</button></div>
    <div class="label">픽업 매장</div>
    <div class="choice">${STORES.map((s,i)=>`<button data-store="${i}" aria-pressed="${S.store===i}">${s.replace('무신사 스탠다드 ','')}</button>`).join('')}</div>
    <div class="label">반납</div>
@@ -251,7 +257,7 @@ const SCREENS={
     <div class="sum"><span>총 결제</span><span>${won(o.pay)}</span></div></div>
    </div>
    <div class="note">같은 옷 ${o.its.length+o.ous.length}벌을 사면 <b>${won(o.buySale)}</b> (지금 판매가), 정가로는 ${won(o.buyList)}입니다.<br>${creditTxt}</div>
-   <p class="mini">보증금 ${won(DEPOSIT)}은 결제하지 않고 카드 사전승인만 합니다. 반납한 옷을 검수한 뒤 24시간 안에 풀어 드려요. 반납하지 않으면 판매가와의 차액을 청구합니다.</p>
+   <p class="mini">보증금 ${won(DEPOSIT)}은 결제하지 않고 카드 사전승인만 합니다. 반납한 옷을 검수한 뒤 24시간 안에 풀어 드려요. 7일이 지나도 반납하지 않으면 보증금으로 구매 처리합니다.</p>
   </div>
   <div class="cta"><button class="btn" data-go="done">${won(o.pay)} 결제하기</button></div>`;
  },
@@ -259,14 +265,39 @@ const SCREENS={
   const o=order(),all=[...o.its.map((it,i)=>({it,key:'p'+i})),...o.ous.map((it,i)=>({it,key:'o'+i}))];
   const boughtItems=all.filter(x=>S.bought.includes(x.key)),bt=boughtItems.reduce((a,x)=>a+x.it.sale,0);
   const credit=bt?Math.min(COUPON,bt):0;
-  return `${topBar('픽업 QR','')}${steps(4)}
+  return `${topBar('픽업 QR','')}${steps(3)}
   <div class="body">
    <div class="center"><div class="h1">${STORES[S.store]}에서<br>QR을 보여 주세요</div>
    <div class="qr" aria-label="픽업 QR 코드 예시">${qr()}</div>
-   <p class="p">여행 중 다른 매장에서 ${o.swaps?`갈아입을 수 있어요`:'코디를 바꿀 수 있어요'} · 반납: ${RET_NAME[S.ret]}</p></div>
-   <div class="label">마음에 들면 사 가기</div>
-   <div class="bag">${all.map(x=>`<div class="bagi"><div class="img">${icon(x.it,'style="color:'+x.it.col+';width:70%"')}</div><div>${x.it.n}<div class="small">${won(x.it.sale)}</div></div><button class="bb" data-buy="${x.key}" aria-pressed="${S.bought.includes(x.key)}">${S.bought.includes(x.key)?'담음':'사기'}</button></div>`).join('')}</div>
-   ${bt?`<div class="note">고른 옷 ${won(bt)}${credit?` − 구매 쿠폰 ${won(credit)}`:''} = <b>${won(bt-credit)}</b> 결제</div>`:''}
+   <p class="p">결제 완료 · ${DAYN[S.days]} · ${all.length}벌 준비됨<br>반납: ${RET_NAME[S.ret]}</p></div>
+  </div>
+  <div class="cta"><button class="btn" data-go="trip">옷을 받았어요</button></div>`;
+ },
+ trip(){
+  const o=order(),all=[...o.its.map((it,i)=>({it,key:'p'+i})),...o.ous.map((it,i)=>({it,key:'o'+i}))];
+  const bt=all.filter(x=>S.bought.includes(x.key)).reduce((a,x)=>a+x.it.sale,0);
+  const credit=bt?Math.min(COUPON,bt):0;
+  return `${topBar('여행 중','done')}${steps(4)}
+  <div class="body">
+   <div class="h1">매장에서 갈아입고<br>가볍게 여행하세요</div>
+   <p class="p">피팅룸에서 바로 환복하고, 입던 옷은 캐리어 보관함에 맡겨요. 여행 중 다른 FIT TRIP 매장에서 QR을 보여 주면 코디를 바꿀 수 있어요.</p>
+   <div class="label">빌린 옷 · 반납 전에 한 번 눌러 구매</div>
+   <div class="bag">${all.map(x=>`<div class="bagi"><div class="img">${icon(x.it,'style="color:'+x.it.col+';width:70%"')}</div><div>${x.it.n}<div class="small">${won(x.it.sale)}</div></div><button class="bb" data-buy="${x.key}" aria-pressed="${S.bought.includes(x.key)}">${S.bought.includes(x.key)?'구매함':'구매'}</button></div>`).join('')}</div>
+   ${bt?`<div class="note">고른 옷 ${won(bt)}${credit?` − 첫 이용 쿠폰 ${won(credit)}`:''} = <b>${won(bt-credit)}</b> 결제 · 산 옷은 반납하지 않아도 돼요</div>`:''}
+  </div>
+  <div class="cta"><button class="btn" data-go="ret">반납하기</button></div>`;
+ },
+ ret(){
+  const o=order(),n=o.its.length+o.ous.length-S.bought.length;
+  const st=[['반납 완료',`${RET_NAME[S.ret]} · ${n}벌`,1],['검수 중','얼룩·손상 확인',1],['보증금 해제',`검수 후 24시간 안에 ${won(DEPOSIT)} 사전승인 취소`,0]];
+  return `${topBar('반납 및 검수','trip')}${steps(5)}
+  <div class="body">
+   <div class="h1">반납이 접수됐어요</div>
+   <p class="p">${S.ret==='hotel'?'체크아웃 때 전용 가방에 담아 프런트에 맡기면 우리가 수거해 가요.':S.ret==='airport'?'김포공항 RFID 반납함에 넣으면 자동으로 인식해요.':'가까운 FIT TRIP 매장 RFID 반납함에 넣으면 자동으로 인식해요.'}</p>
+   <div class="field" style="margin-top:18px">${st.map(([t,d,on])=>`<div class="tl"><i class="${on?'on':''}">${on?'✓':''}</i><div><b>${t}</b><div class="small">${d}</div></div></div>`).join('')}</div>
+   ${S.bought.length?`<div class="note">구매한 ${S.bought.length}벌은 반납 목록에서 뺐어요.</div>`:''}
+   <p class="mini">7일이 지나도 반납하지 않으면 보증금으로 구매 처리합니다.</p>
+   <p class="disc" style="margin-top:24px">수업 프로젝트용 프로토타입입니다. 무신사 공식 서비스가 아닙니다.</p>
   </div>
   <div class="cta"><button class="btn ghost" data-go="home">처음으로</button></div>`;
  }
@@ -291,7 +322,7 @@ function sheet(){
   return `<div class="in" role="dialog" aria-label="운영자 보기">
    <h3>운영자 보기 <button data-sheet="0">닫기</button></h3>
    <p class="small">손님 화면에는 안 보이는 숫자예요. 지금 담은 옷 기준으로 계산합니다.</p>
-   <p class="small" style="margin-top:14px">요금: 여름 3만 + 하루마다 1만, 겨울은 아우터 1벌 +1.5만 · 2벌 +2.5만 · 구매 쿠폰 ${won(COUPON)} 고정 (가격표 v4)</p>
+   <p class="small" style="margin-top:14px">요금: 여름 3만 + 하루마다 1만, 겨울은 아우터 1벌 +1.5만 · 2벌 +2.5만 · 구매 쿠폰 ${won(COUPON)} 고정, 첫 이용 고객 1회 (발표 7·9장)</p>
    <div class="res ${o.profit>=0?'good':'bad'}"><div class="k">이 주문으로 무신사에 남는 돈 (대여만)</div><div class="v">${won(o.profit)}</div>
     <div class="small">손님 결제 ${won(o.pay)}${o.costs.filter(([,v])=>v).map(([k,v])=>` − ${k} ${won(v)}`).join('')}</div></div>
    <div class="res" style="background:var(--soft)"><div class="k">몇 명이 사야 본전?</div><div class="v" style="font-size:20px">${be}</div>
