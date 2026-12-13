@@ -333,9 +333,13 @@ function sheet(){
   </div>`;
 }
 
+let lastScreen;
 function render(){
   const app=document.getElementById('app');
+  const keep=lastScreen===S.screen?app.querySelector('.body')?.scrollTop:0; // 같은 화면에서 다시 그릴 때 스크롤 위치 유지
   app.innerHTML=SCREENS[S.screen]()+(S.screen!=='home'?`<button class="fab" data-sheet="1">운영자 보기</button>`:'')+`<div class="sheet" ${S.sheet?'':'hidden'} data-sheet-bg>${S.sheet?sheet():''}</div>`;
+  const b=app.querySelector('.body');if(b)b.scrollTop=keep||0;
+  lastScreen=S.screen;
 }
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,[data-sheet-bg]');if(!t)return;
