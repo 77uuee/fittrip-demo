@@ -185,7 +185,8 @@ const RET_FEE={store:0,airport:AIRPORT,hotel:HOTEL}; // 코트 추가요금 없�
 // 운영자 가정값 (운영자 보기에서 바꿈)
 const WASH_P=5000,WEAR_P=0,WASH_O=12000,WEAR_O=0; // 세탁: 세탁특공대·런드리고 공식 소비자가 / 닳는 비용: 팀 가정
 const OP={plan:'team',fee:.03,dmg:0,laborOrder:4000,laborSwap:0,margin:.3};
-const S={screen:'home',season:'ss',days:3,picked:[],outers:[],store:0,ret:'store',bought:[],sheet:false,cat:'all'};
+const ADMIN_HASH='72965f849723d7c5d3dbaa0a910fac9b557c125779b3d2a99c98c6b5d983a109'; // 비밀번호의 SHA-256 (원문은 파일에 없음)
+const S={screen:'home',season:'ss',days:3,picked:[],outers:[],store:0,ret:'store',bought:[],sheet:false,cat:'all',admin:false};
 
 const won=n=>(n<0?'−':'')+Math.abs(Math.round(n)).toLocaleString('ko-KR')+'원';
 const man=n=>(Math.round(n/1000)/10).toLocaleString('ko-KR')+'만 원';
@@ -378,7 +379,7 @@ let lastScreen;
 function render(){
   const app=document.getElementById('app');
   const keep=lastScreen===S.screen?app.querySelector('.body')?.scrollTop:0; // 같은 화면에서 다시 그릴 때 스크롤 위치 유지
-  app.innerHTML=SCREENS[S.screen]()+(S.screen!=='home'?`<button class="fab" data-sheet="1">운영자 보기</button>`:'')+`<div class="sheet" ${S.sheet?'':'hidden'} data-sheet-bg>${S.sheet?sheet():''}</div>`;
+  app.innerHTML=SCREENS[S.screen]()+(S.screen!=='home'&&location.hash==='#admin'?`<button class="fab" data-sheet="1">운영자 보기</button>`:'')+`<div class="sheet" ${S.sheet?'':'hidden'} data-sheet-bg>${S.sheet?sheet():''}</div>`;
   const b=app.querySelector('.body');if(b)b.scrollTop=keep||0;
   lastScreen=S.screen;
 }
@@ -395,7 +396,7 @@ document.addEventListener('click',e=>{
   if(d.store)return (S.store=+d.store,render());
   if(d.ret)return (S.ret=d.ret,render());
   if(d.buy){const at=S.bought.indexOf(d.buy);at>=0?S.bought.splice(at,1):S.bought.push(d.buy);return render();}
-  if(d.sheet){S.sheet=d.sheet==='1';return render();}
+  if(d.sheet){if(d.sheet==='1'&&!S.admin){const pw=prompt('관리자 비밀번호');if(!pw)return;return crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw)).then(h=>{if([...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')===ADMIN_HASH){S.admin=true;S.sheet=true;render()}else alert('비밀번호가 달라요')})}S.sheet=d.sheet==='1';return render();}
   if(d.opPlan){OP.plan=d.opPlan;return render();}
   if(d.opCredit!==undefined){OP.credit=+d.opCredit;return render();}
 });
